@@ -54,6 +54,22 @@
     text-shadow:0 0 9px #38ff75;
     overflow:hidden;
   }
+  .ambient-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 330px at var(--ambient-x, 50%) var(--ambient-y, 50%),
+      rgba(77,255,117,.18) 0%, rgba(54,232,98,.075) 40%, transparent 100%);
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ambient-glow.is-active { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-glow { transition: none; }
+  }
   main {
     width: min(100%, 1548px);
     padding: 0;
@@ -176,6 +192,7 @@
 </style>
 </head>
 <body>
+<div class="ambient-glow" aria-hidden="true"></div>
 <main>
   <p class="riddle">AI models get most of the attention. But the model is only one part of an agent.</p>
   <section class="projects">
@@ -199,6 +216,18 @@
 <a class="github-link" href="https://github.com/0xPlaygrounds" target="_blank" rel="noopener noreferrer">GitHub</a>
 <a class="tachi-link" href="https://pump.fun/coin/6trVUv2tMYvL4DZJGkVZk2mSMAYFePGrPrid1a82pump" target="_blank" rel="noopener noreferrer">$TACHI</a>
 <script>
+  const ambientGlow = document.querySelector('.ambient-glow');
+  const illuminateBackground = event => {
+    if (event.pointerType === 'touch') return;
+    ambientGlow.style.setProperty('--ambient-x', event.clientX + 'px');
+    ambientGlow.style.setProperty('--ambient-y', event.clientY + 'px');
+    ambientGlow.classList.add('is-active');
+  };
+  const clearBackgroundGlow = () => ambientGlow.classList.remove('is-active');
+  window.addEventListener('pointermove', illuminateBackground, { passive: true });
+  document.documentElement.addEventListener('pointerleave', clearBackgroundGlow);
+  window.addEventListener('blur', clearBackgroundGlow);
+
   document.querySelectorAll('.project-visual').forEach(card => {
     const followPointer = event => {
       if (event.pointerType === 'touch') return;
