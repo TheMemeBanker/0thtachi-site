@@ -37,7 +37,10 @@
       radial-gradient(circle at 42% 83%, #37ff76 0 1px, transparent 2px),
       radial-gradient(circle at 63% 91%, #37ff76 0 1px, transparent 2px),
       radial-gradient(circle at 83% 76%, #37ff76 0 1px, transparent 2px),
-      radial-gradient(circle at 96% 64%, #37ff76 0 1px, transparent 2px);
+      radial-gradient(circle at 96% 64%, #37ff76 0 1px, transparent 2px),
+      linear-gradient(90deg, rgba(116,224,154,.055) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(rgba(116,224,154,.055) 1px, transparent 1px) 0 0 / 48px 48px,
+      radial-gradient(ellipse at 50% 44%, rgba(21,75,41,.12) 0%, transparent 66%);
     opacity:.75;
   }
   body::after {
@@ -47,10 +50,10 @@
     z-index:0;
     pointer-events:none;
     color:#48ff82;
-    font-size:18px;
+    font-size:16px;
     letter-spacing:7vw;
     line-height:42vh;
-    opacity:.62;
+    opacity:.48;
     text-shadow:0 0 9px #38ff75;
     overflow:hidden;
   }
@@ -59,10 +62,22 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: radial-gradient(circle 330px at var(--ambient-x, 50%) var(--ambient-y, 50%),
+    background: radial-gradient(circle 340px at var(--ambient-x, 50%) var(--ambient-y, 50%),
       rgba(77,255,117,.18) 0%, rgba(54,232,98,.075) 40%, transparent 100%);
     opacity: 0;
     transition: opacity .4s ease;
+  }
+  .ambient-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(139,255,175,.19) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(rgba(139,255,175,.19) 1px, transparent 1px) 0 0 / 48px 48px,
+      radial-gradient(circle, rgba(163,255,196,.42) 0 1px, transparent 1.7px) -24px -24px / 48px 48px;
+    -webkit-mask-image: radial-gradient(circle 340px at var(--ambient-x, 50%) var(--ambient-y, 50%), #000 0%, rgba(0,0,0,.6) 36%, transparent 100%);
+    mask-image: radial-gradient(circle 340px at var(--ambient-x, 50%) var(--ambient-y, 50%), #000 0%, rgba(0,0,0,.6) 36%, transparent 100%);
+    pointer-events: none;
   }
   @media (hover: hover) and (pointer: fine) {
     .ambient-glow.is-active { opacity: 1; }
@@ -102,9 +117,10 @@
   .project { position: relative; z-index: 1; color: inherit; text-decoration: none; display: block; }
   .project-visual {
     height: 326px;
-    border: 1px solid rgba(148,163,184,.34);
+    border: 1px solid rgba(139,196,161,.28);
     border-radius: 8px;
-    background: rgba(0,0,0,.30);
+    background: linear-gradient(145deg, rgba(13,27,19,.95), rgba(3,8,5,.92) 48%, rgba(1,4,2,.97));
+    box-shadow: inset 0 1px 0 rgba(177,255,199,.075), 0 16px 40px rgba(0,0,0,.42);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -114,6 +130,8 @@
     isolation: isolate;
     --glow-x: 50%;
     --glow-y: 50%;
+    --corner-ink: rgba(150,255,182,.68);
+    --material: linear-gradient(transparent, transparent);
     transition: border-color .35s ease, box-shadow .35s ease;
   }
 
@@ -130,15 +148,45 @@
     transition: opacity .35s ease;
   }
 
-  .project-logo, .arc-logo, .ryzome-logo { display: block; height: auto; object-fit: contain; max-width: 82%; position: relative; z-index: 1; filter: none; transition: filter .35s ease; }
+  .project:nth-child(1) .project-visual {
+    --material: repeating-linear-gradient(118deg, transparent 0 23px, rgba(155,255,185,.14) 23px 24px, transparent 24px 35px);
+  }
+  .project:nth-child(2) .project-visual {
+    --material: repeating-radial-gradient(ellipse at 50% 50%, transparent 0 15px, rgba(155,255,185,.13) 15px 16px, transparent 17px 29px);
+  }
+  .project:nth-child(3) .project-visual {
+    --material: radial-gradient(circle, rgba(155,255,185,.22) .9px, transparent 1.5px) 0 0 / 20px 20px repeat;
+  }
+  .project-visual::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--corner-ink),var(--corner-ink)) left top / 15px 1px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) left top / 1px 15px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) right top / 15px 1px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) right top / 1px 15px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) left bottom / 15px 1px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) left bottom / 1px 15px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) right bottom / 15px 1px no-repeat,
+      linear-gradient(var(--corner-ink),var(--corner-ink)) right bottom / 1px 15px no-repeat,
+      var(--material);
+    opacity: .27;
+    transition: opacity .45s ease;
+  }
+  .project-logo, .arc-logo, .ryzome-logo { display: block; height: auto; object-fit: contain; max-width: 82%; position: relative; z-index: 1; filter: none; transition: filter .35s ease, transform .45s ease; }
   @media (hover: hover) and (pointer: fine) {
     .project:hover .project-visual {
-      border-color: rgba(125,255,143,.62);
-      box-shadow: 0 0 24px rgba(83,255,127,.12), inset 0 0 24px rgba(83,255,127,.045);
+      border-color: rgba(125,255,143,.72);
+      box-shadow: 0 0 36px rgba(83,255,127,.15), inset 0 0 34px rgba(83,255,127,.065);
     }
     .project:hover .project-visual::before { opacity: 1; }
+    .project:hover .project-visual::after { opacity: .82; }
     .project:hover .project-visual img {
       filter: drop-shadow(0 0 6px rgba(140,255,122,.72)) drop-shadow(0 0 17px rgba(65,255,103,.34));
+      transform: scale(1.045);
     }
   }
   .project:focus-visible .project-visual {
@@ -146,31 +194,38 @@
     box-shadow: 0 0 24px rgba(83,255,127,.12), inset 0 0 24px rgba(83,255,127,.045);
   }
   .project:focus-visible .project-visual::before { opacity: 1; }
+  .project:focus-visible .project-visual::after { opacity: .82; }
   .project:focus-visible .project-visual img {
     filter: drop-shadow(0 0 6px rgba(140,255,122,.72)) drop-shadow(0 0 17px rgba(65,255,103,.34));
   }
   @media (prefers-reduced-motion: reduce) {
-    .project-visual, .project-visual::before, .project-visual img { transition: none; }
+    .project-visual, .project-visual::before, .project-visual::after, .project-visual img { transition: none; }
+    .project:hover .project-visual img { transform: none; }
   }
   .project-logo { width: 166px; }
   .arc-logo { width: 178px; }
   .ryzome-logo { width: 66px; }
-  .project-title { margin-top: 27px; font-size: 1.18rem; font-weight: 500; color:#f2f2f2; }
+  .project-title { margin-top: 27px; font-size: 1.18rem; font-weight: 500; letter-spacing: .015em; color:#f2f2f2; }
   .badge { margin-left:.5rem;padding:.15rem .45rem;border:1px solid #626262;border-radius:999px;font-size:.62rem;color:#d0d0d0;vertical-align:middle; }
   .project-desc { margin-top:22px;font-size:1rem;line-height:1.55;color:#a2a2a8;max-width:95%; }
-  .github-link {
-    display: block;
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
     position: fixed;
     left: 28px;
     bottom: 22px;
     z-index: 20;
+  }
+  .social-links a {
+    display: block;
     color: #a2a2a8;
     font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
     transition: color .2s ease, text-shadow .2s ease;
   }
-  .github-link:hover, .github-link:focus-visible {
+  .social-links a:hover, .social-links a:focus-visible {
     color: #8cff7a;
     text-shadow: 0 0 14px rgba(140,255,122,.35);
   }
@@ -213,7 +268,10 @@
     </a>
   </section>
 </main>
-<a class="github-link" href="https://github.com/0xPlaygrounds" target="_blank" rel="noopener noreferrer">GitHub</a>
+<nav class="social-links" aria-label="Social links">
+  <a class="github-link" href="https://github.com/0xPlaygrounds" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a class="x-link" href="https://x.com/0thTachi" target="_blank" rel="noopener noreferrer">X</a>
+</nav>
 <a class="tachi-link" href="https://pump.fun/coin/6trVUv2tMYvL4DZJGkVZk2mSMAYFePGrPrid1a82pump" target="_blank" rel="noopener noreferrer">$TACHI</a>
 <script>
   const ambientGlow = document.querySelector('.ambient-glow');
