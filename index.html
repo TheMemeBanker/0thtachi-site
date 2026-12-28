@@ -94,11 +94,48 @@
     justify-content: center;
     overflow: hidden;
     backdrop-filter: none;
-    transition: border-color .2s, transform .2s;
+    position: relative;
+    isolation: isolate;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    transition: border-color .35s ease, box-shadow .35s ease;
   }
 
-  .project:hover .project-visual { border-color: rgba(148,163,184,.45); }
-  .project-logo, .arc-logo, .ryzome-logo { display: block; height: auto; object-fit: contain; max-width: 82%; }
+  .project-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse 190px 190px at var(--glow-x) var(--glow-y),
+      rgba(83,255,127,.24) 0%, rgba(83,255,127,.08) 48%, transparent 100%);
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+
+  .project-logo, .arc-logo, .ryzome-logo { display: block; height: auto; object-fit: contain; max-width: 82%; position: relative; z-index: 1; filter: none; transition: filter .35s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover .project-visual {
+      border-color: rgba(125,255,143,.62);
+      box-shadow: 0 0 24px rgba(83,255,127,.12), inset 0 0 24px rgba(83,255,127,.045);
+    }
+    .project:hover .project-visual::before { opacity: 1; }
+    .project:hover .project-visual img {
+      filter: drop-shadow(0 0 6px rgba(140,255,122,.72)) drop-shadow(0 0 17px rgba(65,255,103,.34));
+    }
+  }
+  .project:focus-visible .project-visual {
+    border-color: rgba(125,255,143,.62);
+    box-shadow: 0 0 24px rgba(83,255,127,.12), inset 0 0 24px rgba(83,255,127,.045);
+  }
+  .project:focus-visible .project-visual::before { opacity: 1; }
+  .project:focus-visible .project-visual img {
+    filter: drop-shadow(0 0 6px rgba(140,255,122,.72)) drop-shadow(0 0 17px rgba(65,255,103,.34));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-visual, .project-visual::before, .project-visual img { transition: none; }
+  }
   .project-logo { width: 166px; }
   .arc-logo { width: 178px; }
   .ryzome-logo { width: 66px; }
@@ -146,5 +183,17 @@
 </main>
 <a class="github-link" href="https://github.com/0xPlaygrounds" target="_blank" rel="noopener noreferrer">github</a>
 <a class="tachi-link" href="https://pump.fun/coin/6trVUv2tMYvL4DZJGkVZk2mSMAYFePGrPrid1a82pump" target="_blank" rel="noopener noreferrer">$TACHI</a>
+<script>
+  document.querySelectorAll('.project-visual').forEach(card => {
+    const followPointer = event => {
+      if (event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--glow-x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--glow-y', (event.clientY - rect.top) + 'px');
+    };
+    card.addEventListener('pointerenter', followPointer, { passive: true });
+    card.addEventListener('pointermove', followPointer, { passive: true });
+  });
+</script>
 </body>
 </html>
