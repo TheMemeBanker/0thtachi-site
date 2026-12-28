@@ -231,6 +231,16 @@
   }
   @media(max-width:800px){html,body{padding:28px 20px;background-attachment:scroll}.projects{grid-template-columns:1fr;gap:36px}.project-visual{height:260px}}
 
+  .tachi-label {
+    position: fixed;
+    right: 28px;
+    bottom: 22px;
+    z-index: 20;
+    color: #6c9d73;
+    font-size: .875rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+  }
 </style>
 </head>
 <body>
@@ -259,6 +269,7 @@
   <a class="github-link" href="https://github.com/0xPlaygrounds" target="_blank" rel="noopener noreferrer">GitHub</a>
   <a class="x-link" href="https://x.com/0thTachi" target="_blank" rel="noopener noreferrer">X</a>
 </nav>
+<span class="tachi-label">$tachi</span>
 <script>
   const ambientGlow = document.querySelector('.ambient-glow');
   const illuminateBackground = event => {
